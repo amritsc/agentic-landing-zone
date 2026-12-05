@@ -11,7 +11,7 @@ param groupId string
 
 param dnsZoneIds array
 
-resource endpoint 'Microsoft.Network/privateEndpoints@2026-05-01' = {
+resource endpoint 'Microsoft.Network/privateEndpoints@2026-03-01' = {
   name: name
   location: location
   tags: tags
@@ -31,7 +31,7 @@ resource endpoint 'Microsoft.Network/privateEndpoints@2026-05-01' = {
   }
 }
 
-resource dnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2026-05-01' = {
+resource dnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2026-03-01' = {
   parent: endpoint
   name: 'default'
   properties: {

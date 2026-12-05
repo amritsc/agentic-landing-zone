@@ -18,7 +18,7 @@ param roleAssignments roleAssignment[]
 @description('Search service the project connects to with Entra auth (agent knowledge tool).')
 param searchServiceId string
 
-resource account 'Microsoft.CognitiveServices/accounts@2026-11-01' = {
+resource account 'Microsoft.CognitiveServices/accounts@2026-09-01' = {
   name: name
   location: location
   tags: tags
@@ -51,7 +51,7 @@ resource account 'Microsoft.CognitiveServices/accounts@2026-11-01' = {
   }
 }
 
-resource project 'Microsoft.CognitiveServices/accounts/projects@2026-11-01' = {
+resource project 'Microsoft.CognitiveServices/accounts/projects@2026-09-01' = {
   parent: account
   name: 'agents'
   location: location
@@ -65,7 +65,7 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2026-11-01' = {
   }
 }
 
-resource searchConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2026-11-01' = {
+resource searchConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2026-09-01' = {
   parent: project
   name: 'search'
   properties: {
@@ -84,7 +84,7 @@ resource searchConnection 'Microsoft.CognitiveServices/accounts/projects/connect
 // shields for direct jailbreaks and indirect attacks hidden in retrieved documents or tool output.
 var harmCategories = ['Hate', 'Sexual', 'Selfharm', 'Violence']
 
-resource safety 'Microsoft.CognitiveServices/accounts/raiPolicies@2026-11-01' = {
+resource safety 'Microsoft.CognitiveServices/accounts/raiPolicies@2026-09-01' = {
   parent: account
   name: 'agent-baseline'
   properties: {
@@ -107,7 +107,7 @@ resource safety 'Microsoft.CognitiveServices/accounts/raiPolicies@2026-11-01' = 
 
 // The account accepts one deployment write at a time.
 @batchSize(1)
-resource deployments 'Microsoft.CognitiveServices/accounts/deployments@2026-11-01' = [
+resource deployments 'Microsoft.CognitiveServices/accounts/deployments@2026-09-01' = [
   for d in modelDeployments: {
     parent: account
     name: d.name

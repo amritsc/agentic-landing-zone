@@ -75,7 +75,7 @@ var subnetDefs = [
   }
 ]
 
-resource nsgs 'Microsoft.Network/networkSecurityGroups@2026-05-01' = [
+resource nsgs 'Microsoft.Network/networkSecurityGroups@2026-03-01' = [
   for s in subnetDefs: {
     name: 'nsg-${namePrefix}-${s.name}'
     location: location
@@ -86,7 +86,7 @@ resource nsgs 'Microsoft.Network/networkSecurityGroups@2026-05-01' = [
   }
 ]
 
-resource natIp 'Microsoft.Network/publicIPAddresses@2026-05-01' = if (enableNatGateway) {
+resource natIp 'Microsoft.Network/publicIPAddresses@2026-03-01' = if (enableNatGateway) {
   name: natIpName
   location: location
   tags: tags
@@ -98,7 +98,7 @@ resource natIp 'Microsoft.Network/publicIPAddresses@2026-05-01' = if (enableNatG
   }
 }
 
-resource nat 'Microsoft.Network/natGateways@2026-05-01' = if (enableNatGateway) {
+resource nat 'Microsoft.Network/natGateways@2026-03-01' = if (enableNatGateway) {
   name: natName
   location: location
   tags: tags
@@ -118,7 +118,7 @@ resource nat 'Microsoft.Network/natGateways@2026-05-01' = if (enableNatGateway) 
   dependsOn: [natIp]
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2026-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2026-03-01' = {
   name: 'vnet-${namePrefix}'
   location: location
   tags: tags
