@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Bicep
+        run: az bicep install && az bicep version
+
+      - name: Lint and build (warnings fail)
+        run: scripts/build.sh
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.13"
+
+      - name: Security baseline tests on the compiled template
+        run: |
+          uv sync --locked
+          uv run ruff check tests
+          uv run pytest -q
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: arm-templates
+          path: build/
