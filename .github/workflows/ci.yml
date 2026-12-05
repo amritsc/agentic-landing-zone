@@ -20,7 +20,7 @@ jobs:
       - name: Lint and build (warnings fail)
         run: scripts/build.sh
 
-      - uses: astral-sh/setup-uv@v10.3.2.3.2
+      - uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.13"
 
