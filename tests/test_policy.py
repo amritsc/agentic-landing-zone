@@ -115,7 +115,9 @@ def test_every_subnet_has_an_nsg_and_no_default_outbound(template):
 
 def test_agent_content_safety_includes_prompt_shields(template):
     (policy,) = of_type(template, "Microsoft.CognitiveServices/accounts/raiPolicies")
-    text = json.dumps(policy)
+    # Harm categories are expanded from a variable, so look across the module, not only the resource.
+    module = next(t for t in templates(template) if policy in resources(t))
+    text = json.dumps(module)
     for name in ("Jailbreak", "Indirect Attack", "Hate", "Selfharm"):
         assert name in text
     assert policy["properties"]["basePolicyName"] == "Microsoft.DefaultV2"
