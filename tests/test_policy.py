@@ -44,15 +44,18 @@ def templates(root: dict) -> Iterator[dict]:
     """The root template and every nested module template."""
     yield root
     for res in resources(root):
-        nested = res.get("properties", {}).get("template")
-        if res.get("type") == "Microsoft.Resources/deployments" and nested:
+        props = res.get("properties")
+        nested = props.get("template") if isinstance(props, dict) else None
+        if res.get("type") == "Microsoft.Resources/deployments" and isinstance(nested, dict):
             yield from templates(nested)
 
 
 def resources(tpl: dict) -> list[dict]:
     # languageVersion 2.0 templates (used when Bicep types are imported) key resources by symbol.
     res = tpl.get("resources", [])
-    return list(res.values()) if isinstance(res, dict) else res
+    items = list(res.values()) if isinstance(res, dict) else res
+    # Skip anything that isn't a resource object (e.g. string expressions in some compiled shapes).
+    return [r for r in items if isinstance(r, dict)]
 
 
 def all_resources(root: dict) -> list[dict]:
